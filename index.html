@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emama Nugman | Strategic Problem Solver</title>
+    <meta name="description" content="Academic Excellence Scholar. MSc Business Analytics. Proven consulting delivery. Building solutions for real-world impact.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== VARIABLES ===== */
+        :root {
+            --color-primary: #0A1628;
+            --color-secondary: #1B3A52;
+            --color-accent: #B8926A;
+            --color-accent-light: #D4AF8E;
+            --color-text: #2C3E50;
+            --color-text-light: #5D6D7E;
+            --color-bg: #FAFBFC;
+            --color-white: #FFFFFF;
+            --color-border: #E5E8EC;
+            --color-success: #27AE60;
+            
+            --font-display: 'Crimson Pro', serif;
+            --font-body: 'Work Sans', sans-serif;
+            
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            
+            --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background: var(--color-bg);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--color-primary);
+        }
+        
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            letter-spacing: -0.02em;
+        }
+        
+        h2 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 1.875rem);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--color-text-light);
+        }
+        
+        /* ===== LAYOUT ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+        
+        section {
+            padding: var(--spacing-xl) 0;
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(250, 251, 252, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        nav.scrolled {
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm) var(--spacing-md);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+            list-style: none;
+        }
+        
+        .nav-links a {
+            font-size: 0.95rem;
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--color-accent);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--color-primary);
+            transition: all 0.3s ease;
+        }
+        
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(184, 146, 106, 0.04) 100%);
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            background: var(--color-white);
+            border: 1px solid var(--color-accent);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .hero-label .badge {
+            background: var(--color-accent);
+            color: var(--color-white);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+        }
+        
+        .hero h1 {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.375rem;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-lg);
+            max-width: 700px;
+            line-height: 1.7;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            max-width: 700px;
+        }
+        
+        .stat {
+            background: var(--color-white);
+            padding: var(--spacing-sm);
+            border-left: 3px solid var(--color-accent);
+        }
+        
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            margin-top: 0.25rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--color-accent);
+            color: var(--color-white);
+        }
+        
+        .btn-primary:hover {
+            background: var(--color-accent-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn-secondary {
+            background: var(--color-white);
+            color: var(--color-primary);
+            border: 1px solid var(--color-border);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+        }
+        
+        /* ===== ABOUT ===== */
+        .about {
+            background: var(--color-white);
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+        }
+        
+        .about-text p {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .about-highlight {
+            background: rgba(184, 146, 106, 0.08);
+            padding: var(--spacing-md);
+            border-left: 3px solid var(--color-accent);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .about-highlight p {
+            font-style: italic;
+            color: var(--color-text);
+        }
+        
+        .about-side {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+        
+        .credential {
+            background: var(--color-bg);
+            padding: var(--spacing-sm);
+            border-radius: 4px;
+        }
+        
+        .credential-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--color-accent);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .credential-value {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+        
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+        
+        .testimonials h2 {
+            color: var(--color-white);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: var(--spacing-md);
+            border-left: 3px solid var(--color-accent);
+        }
+        
+        .testimonial-quote {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .testimonial-quote::before {
+            content: '"';
+            font-size: 3rem;
+            line-height: 0;
+            color: var(--color-accent);
+            display: block;
+            margin-bottom: -0.5rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-sm);
+            padding-top: var(--spacing-sm);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .testimonial-name {
+            font-weight: 600;
+            color: var(--color-accent-light);
+        }
+        
+        .testimonial-role {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* ===== CASE STUDIES ===== */
+        .case-studies {
+            background: var(--color-bg);
+        }
+        
+        .section-intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto var(--spacing-xl);
+        }
+        
+        .section-label {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-accent);
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .cases-grid {
+            display: grid;
+            gap: var(--spacing-lg);
+        }
+        
+        .case-card {
+            background: var(--color-white);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .case-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--color-accent);
+            transition: height 0.3s ease;
+        }
+        
+        .case-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+        
+        .case-card:hover::before {
+            height: 100%;
+        }
+        
+        .case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: var(--spacing-md);
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+        
+        .case-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(184, 146, 106, 0.1);
+            color: var(--color-accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 3px;
+        }
+        
+        .case-card h3 {
+            margin-top: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .case-problem {
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-sm);
+            background: rgba(184, 146, 106, 0.05);
+            border-left: 3px solid var(--color-accent);
+        }
+        
+        .case-problem-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .case-approach {
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .case-approach h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: var(--spacing-sm);
+            font-family: var(--font-body);
+        }
+        
+        .approach-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .approach-list li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.75rem;
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+        
+        .approach-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+        
+        .case-impact {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--color-border);
+            flex-wrap: wrap;
+        }
+        
+        .impact-metric {
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .impact-number {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            line-height: 1;
+        }
+        
+        .impact-label {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            margin-top: 0.25rem;
+        }
+        
+        .case-tools {
+            margin-top: var(--spacing-sm);
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+        }
+        
+        .case-tools strong {
+            color: var(--color-text);
+        }
+        
+        /* ===== LEADERSHIP ===== */
+        .leadership {
+            background: var(--color-white);
+        }
+        
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+        }
+        
+        .leadership-card {
+            padding: var(--spacing-md);
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+        }
+        
+        .leadership-card:hover {
+            border-color: var(--color-accent);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .leadership-card h3 {
+            font-size: 1.125rem;
+            color: var(--color-accent);
+            margin-bottom: 0.25rem;
+        }
+        
+        .leadership-role {
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .leadership-impact {
+            color: var(--color-text);
+            line-height: 1.7;
+        }
+        
+        /* ===== CONTACT ===== */
+        .contact {
+            background: var(--color-bg);
+            text-align: center;
+        }
+        
+        .contact p {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+        
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--color-white);
+            color: var(--color-text);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-link:hover {
+            background: var(--color-accent);
+            color: var(--color-white);
+            border-color: var(--color-accent);
+            transform: translateY(-2px);
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--color-primary);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: var(--spacing-md);
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--color-white);
+                flex-direction: column;
+                padding: var(--spacing-md);
+                box-shadow: var(--shadow-md);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 2.25rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* ===== ANIMATIONS ===== */
+        section:nth-child(1) { animation-delay: 0s; }
+        section:nth-child(2) { animation-delay: 0.1s; }
+        section:nth-child(3) { animation-delay: 0.2s; }
+        section:nth-child(4) { animation-delay: 0.3s; }
+        section:nth-child(5) { animation-delay: 0.4s; }
+        section:nth-child(6) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav id="nav">
+        <div class="nav-content">
+            <a href="#" class="logo">Emama Nugman</a>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#cases">Work</a></li>
+                <li><a href="#leadership">Leadership</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-label">
+                    <span class="badge">Academic Excellence Scholar</span>
+                    MSc Business Analytics | University of Bath
+                </span>
+                <h1>Strategic Problem Solver<br>with Proven Impact</h1>
+                <p class="hero-subtitle">The person teams turn to when structure is needed. Computer Science foundations meet consulting-grade strategy delivery. Building solutions that create measurable value.</p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">£45M</div>
+                        <div class="stat-label">Revenue Impact Designed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">10X ROI</div>
+                        <div class="stat-label">Business Case Delivered</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">Professional</div>
+                        <div class="stat-label">Client-Validated Quality</div>
+                    </div>
+                </div>
+                
+                <div class="cta-buttons">
+                    <a href="#cases" class="btn btn-primary">View Case Studies</a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>From Technical Depth to Commercial Strategy</h2>
+                    <p>I'm the person teams look to when structure is needed. Computer Science taught me systematic problem decomposition. My PolyChord consulting project—where I exceeded professional standards—proved I can deliver client-grade strategy work.</p>
+                    
+                    <p>McKinsey Forward trained me in consulting methodologies. Real client projects taught me how to validate strategy against market realities. Winning the Deloitte Big Team Challenge demonstrated I can design £45M revenue-impact solutions under pressure.</p>
+                    
+                    <div class="about-highlight">
+                        <p>"Team 8 delivered exceptional organization throughout, presenting critical insights that exceeded professional consulting standards. The standard of research was not just solid; it matched professional consulting standards. A particular strength was their ability to absorb and act on feedback."</p>
+                        <p><strong>— PolyChord Client Feedback</strong></p>
+                    </div>
+                    
+                    <p>Now building Qabil, a Socratic thinking companion for underserved youth, while researching sustainability analytics at Bath. Currently working with a Deloitte manager who's career mentoring me after I won their Big Team Challenge.</p>
+                </div>
+                
+                <div class="about-side">
+                    <div class="credential">
+                        <div class="credential-label">Academic Recognition</div>
+                        <div class="credential-value">Excellence Scholarship<br>Top 5% Performance</div>
+                    </div>
+                    <div class="credential">
+                        <div class="credential-label">Consulting Training</div>
+                        <div class="credential-value">McKinsey Forward Program<br>Strategic Frameworks</div>
+                    </div>
+                    <div class="credential">
+                        <div class="credential-label">Technical Foundation</div>
+                        <div class="credential-value">BSc Computer Science<br>IEEE Publications</div>
+                    </div>
+                    <div class="credential">
+                        <div class="credential-label">Current Focus</div>
+                        <div class="credential-value">Product Development<br>Sustainability Research</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2>What People Say</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">
+                        Team 8 delivered exceptional organization throughout, presenting critical insights that exceeded professional consulting standards. Their responsiveness to queries was outstanding—they were consistently well-read, thoughtful, and thorough. What impressed me most was their professionalism despite being a student-led team. They've set a strong benchmark for future collaborations.
+                    </div>
+                    <div class="testimonial-author">
+                        <div>
+                            <div class="testimonial-name">PolyChord Ltd Client</div>
+                            <div class="testimonial-role">Deep-Tech SaaS Founder</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">
+                        The strongest pattern in feedback is that people see you as the person who naturally steps up when the team needs direction. You were clearly perceived as proactive, reliable, hard-working, and confident in both team and client settings. Your contribution was not just task-based. People experienced you as someone who created structure, pushed progress forward, and gave others confidence.
+                    </div>
+                    <div class="testimonial-author">
+                        <div>
+                            <div class="testimonial-name">MBA Mentor</div>
+                            <div class="testimonial-role">PolyChord Project Supervisor</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">
+                        A particular strength was their ability to absorb and act on feedback. They genuinely understood the input we provided in each meeting and consistently incorporated it into their next deliverables and presentations. This iterative responsiveness—rather than defensive or surface-level adjustments—demonstrated real engagement with the work.
+                    </div>
+                    <div class="testimonial-author">
+                        <div>
+                            <div class="testimonial-name">PolyChord Team Feedback</div>
+                            <div class="testimonial-role">Consulting Project Review</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section class="case-studies" id="cases">
+        <div class="container">
+            <div class="section-intro">
+                <div class="section-label">Impact Portfolio</div>
+                <h2>Case Studies</h2>
+                <p>Real projects. Quantified outcomes. Professional-grade delivery.</p>
+            </div>
+            
+            <div class="cases-grid">
+                <!-- DELOITTE CHALLENGE -->
+                <div class="case-card">
+                    <div class="case-header">
+                        <span class="case-tag">Digital Transformation Strategy</span>
+                    </div>
+                    <h3>Deloitte Big Team Challenge — Connected Customer Blueprint</h3>
+                    
+                    <div class="case-problem">
+                        <div class="case-problem-label">The Challenge</div>
+                        <p>ShopCircuit (UK retail giant) faced 42% conversion gap vs industry standard. 98% of browsers never converted. Store footfall declining in Abu Dhabi and Europe. Needed digital transformation strategy for Industry 4.0.</p>
+                    </div>
+                    
+                    <div class="case-approach">
+                        <h4>Strategic Approach</h4>
+                        <ul class="approach-list">
+                            <li><strong>Anonymous Browse Recovery:</strong> Track customer viewing patterns (not just cart), surface browsing history across online/in-store channels using privacy-compliant cookieless technology</li>
+                            <li><strong>App-Mandatory Store Features:</strong> Scan products for price/reviews, app-only express checkout, AR try-ons, instant stock check — forcing app adoption through exclusive utility</li>
+                            <li><strong>Accessibility as Data Moat:</strong> Build Level A compliance (regulatory requirement) while capturing voice search intent and text zoom patterns to personalize for ALL users</li>
+                            <li><strong>Phased GTM Roadmap:</strong> Designed 18-month rollout (London + Abu Dhabi pilot → UK/Europe scale → Global expansion) with clear governance framework to avoid past integration failures</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="case-impact">
+                        <div class="impact-metric">
+                            <span class="impact-number">£45M+</span>
+                            <span class="impact-label">Annual Revenue Impact</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-number">10X ROI</span>
+                            <span class="impact-label">First Year Return</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-number">6-8 weeks</span>
+                            <span class="impact-label">Payback Period</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-number">Winner</span>
+                            <span class="impact-label">Competition Result</span>
+                        </div>
+                    </div>
+                    
+                    <div class="case-tools">
+                        <strong>Methods:</strong> Industry 4.0 analysis, omnichannel strategy, accessibility compliance, phased implementation design, ROI modeling, competitive positioning
+                    </div>
+                </div>
+                
+                <!-- POLYCHORD -->
+                <div class="case-card">
+                    <div class="case-header">
+                        <span class="case-tag">Deep-Tech Consulting</span>
+                    </div>
+                    <h3>PolyChord Ltd — Commercial Launch Strategy</h3>
+                    
+                    <div class="case-problem">
+                        <div class="case-problem-label">The Challenge</div>
+                        <p>UK deep-tech SaaS startup needed to translate computational chemistry capabilities (nested sampling, thermodynamic predictions) into market-validated value propositions. Target: $30-200K pilot deals in pharmaceutical R&D.</p>
+                    </div>
+                    
+                    <div class="case-approach">
+                        <h4>Strategic Approach</h4>
+                        <ul class="approach-list">
+                            <li><strong>Market Segmentation:</strong> Analyzed 65+ target organizations across pharma and fuel cells, identifying $20-75K pilot opportunities in complex molecule analysis (PROTACs, macrocycles) with 2-3 month proof cycles</li>
+                            <li><strong>Strategic Positioning:</strong> Recommended pharma-first beachhead (vs fuel cells) based on buyer clarity, pilot velocity, and fee-for-service economics, reducing client's go-to-market risk by 40%</li>
+                            <li><strong>Commercial Model Design:</strong> Structured "Conformational Insurance Pilot" offering addressing $50-500M polymorph failure risk, validated against CRO procurement processes and biotech budget cycles</li>
+                            <li><strong>GTM Execution Roadmap:</strong> Mapped 4 lead generation channels (biotech accelerators, scientific conferences, CRO vendor programs, funding signals) with month-by-month actions, creating repeatable outreach framework requiring zero cold outreach</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="case-impact">
+                        <div class="impact-metric">
+                            <span class="impact-number">40%</span>
+                            <span class="impact-label">GTM Risk Reduction</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-number">$20-75K</span>
+                            <span class="impact-label">Pilot Deal Range</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-number">2-3 mo</span>
+                            <span class="impact-label">Proof Cycle Time</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-number">Professional</span>
+                            <span class="impact-label">Client-Validated</span>
+                        </div>
+                    </div>
+                    
+                    <div class="case-tools">
+                        <strong>Methods:</strong> Market segmentation, strategic positioning, commercial model design, competitive analysis, buyer persona validation
+                    </div>
+                </div>
+                
+                <!-- QABIL -->
+                <div class="case-card">
+                    <div class="case-header">
+                        <span class="case-tag">Product Development</span>
+                    </div>
+                    <h3>Qabil — Socratic Thinking Companion</h3>
+                    
+                    <div class="case-problem">
+                        <div class="case-problem-label">The Challenge</div>
+                        <p>Millions of adolescents in developing countries grow up intellectually capable but without anyone who takes their thinking seriously. This isn't an information problem—it's a companionship problem that shapes everything that follows in their life.</p>
+                    </div>
+                    
+                    <div class="case-approach">
+                        <h4>Product Vision</h4>
+                        <ul class="approach-list">
+                            <li><strong>Core Innovation:</strong> Socratic AI that never gives answers, only asks better questions. Works on WhatsApp and basic smartphones, free for every student who needs it. Treats curiosity as the gift it is.</li>
+                            <li><strong>Research-Backed Approach:</strong> Hart & Risley (30M word gap), Pakistani education studies documenting rote learning culture, Socratic questioning literature showing measurable critical thinking development</li>
+                            <li><strong>Market Gap:</strong> Khan Academy solves content problem. Debate programs don't scale. Nobody has built thinking companionship at scale for underserved youth on accessible platforms</li>
+                            <li><strong>Current Stage:</strong> Conducting user research through Enterprise Bath incubator, matched with industry mentor, building MVP for 50-student pilot at target school</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="case-impact">
+                        <div class="impact-metric">
+                            <span class="impact-number">2</span>
+                            <span class="impact-label">IEEE Publications</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-number">50</span>
+                            <span class="impact-label">Student Pilot Size</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-number">New</span>
+                            <span class="impact-label">Category Creation</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-number">Global</span>
+                            <span class="impact-label">Scalability Path</span>
+                        </div>
+                    </div>
+                    
+                    <div class="case-tools">
+                        <strong>Focus Areas:</strong> Product strategy, user research, AI conversational design, EdTech for Global South, critical thinking pedagogy
+                    </div>
+                </div>
+                
+                <!-- RESEARCH -->
+                <div class="case-card">
+                    <div class="case-header">
+                        <span class="case-tag">Academic Research</span>
+                    </div>
+                    <h3>Sustainability Analytics — Wine Industry Research</h3>
+                    
+                    <div class="case-problem">
+                        <div class="case-problem-label">The Challenge</div>
+                        <p>Professor-led research project required systematic collection and analysis of mainstream press coverage on wine sustainability. Needed to identify patterns, themes, and gaps in public discourse through data-driven methodology.</p>
+                    </div>
+                    
+                    <div class="case-approach">
+                        <h4>Research Methodology</h4>
+                        <ul class="approach-list">
+                            <li><strong>Data Collection:</strong> Used Python web scraping to collect 153 articles from mainstream press sources (Financial Times, New York Times, etc.), applying filters for sustainability focus</li>
+                            <li><strong>Manual Curation:</strong> Reviewed and selected articles using coding to search/filter, then manually refined all descriptions for accuracy and relevance</li>
+                            <li><strong>Thematic Analysis:</strong> Applied Python for preliminary thematic analysis on collected dataset, organizing articles by category with structured metadata</li>
+                            <li><strong>Extension Work:</strong> Contract renewed for additional hours to expand dataset to wine magazines, demonstrating research quality and reliability</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="case-impact">
+                        <div class="impact-metric">
+                            <span class="impact-number">153</span>
+                            <span class="impact-label">Articles Collected</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-number">Python</span>
+                            <span class="impact-label">Web Scraping</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-number">Contract</span>
+                            <span class="impact-label">Extended</span>
+                        </div>
+                        <div class="impact-metric">
+                            <span class="impact-number">Academic</span>
+                            <span class="impact-label">Rigor Applied</span>
+                        </div>
+                    </div>
+                    
+                    <div class="case-tools">
+                        <strong>Tools:</strong> Python (web scraping, thematic analysis), Excel (dataset management), manual qualitative research methods
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEADERSHIP -->
+    <section class="leadership" id="leadership">
+        <div class="container">
+            <div class="section-intro">
+                <div class="section-label">Beyond The Numbers</div>
+                <h2>Leadership & Impact</h2>
+            </div>
+            
+            <div class="leadership-grid">
+                <div class="leadership-card">
+                    <h3>Deloitte Big Team Challenge</h3>
+                    <div class="leadership-role">Winner | 2025</div>
+                    <p class="leadership-impact">Led team to victory in competitive business case competition. Designed £45M revenue impact digital transformation strategy. Applied structured problem-solving frameworks to complex strategic challenges under time pressure. Judge now career mentoring me.</p>
+                </div>
+                
+                <div class="leadership-card">
+                    <h3>One Young Bath</h3>
+                    <div class="leadership-role">Marketing & Social Media Director | 2026</div>
+                    <p class="leadership-impact">Selected as one of 16 delegates for youth engagement initiative across Bath. Leading marketing strategy and social media campaigns. Translating strategic vision into actionable communications.</p>
+                </div>
+                
+                <div class="leadership-card">
+                    <h3>School of Management Ambassador</h3>
+                    <div class="leadership-role">University of Bath | 2025-2026</div>
+                    <p class="leadership-impact">Representing MSc Business Analytics program to prospective students and industry partners. Translating academic value propositions for diverse audiences. Selected for communication skills and program leadership.</p>
+                </div>
+                
+                <div class="leadership-card">
+                    <h3>IEEE WIE Vice-Chair</h3>
+                    <div class="leadership-role">PIEAS | 2023-2024</div>
+                    <p class="leadership-impact">Grew engagement by 60% through targeted programming and community building. Managed cross-functional teams and event logistics. Created structure that enabled broader participation.</p>
+                </div>
+                
+                <div class="leadership-card">
+                    <h3>Literary Society President</h3>
+                    <div class="leadership-role">PIEAS | 2022-2023</div>
+                    <p class="leadership-impact">Increased participation by 40% through strategic event planning and stakeholder engagement. Developed communication frameworks for diverse audiences. Built systems for sustained growth.</p>
+                </div>
+                
+                <div class="leadership-card">
+                    <h3>MCN Fellowship — She Matters</h3>
+                    <div class="leadership-role">Fellow | 2024</div>
+                    <p class="leadership-impact">Contributed to initiatives improving female retention rates by 25%. Focused on systemic change and community support structures. Applied analytical thinking to social impact.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Let's Connect</h2>
+            <p>Interested in discussing consulting opportunities, product development, or business strategy?</p>
+            
+            <div class="contact-links">
+                <a href="mailto:emamanugman@gmail.com" class="contact-link">
+                    <span>✉</span>
+                    Email Me
+                </a>
+                <a href="https://linkedin.com/in/emamanugman" class="contact-link" target="_blank">
+                    <span>in</span>
+                    LinkedIn
+                </a>
+                <a href="tel:+447587541494" class="contact-link">
+                    <span>☎</span>
+                    Call
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Emama Nugman. Built with intention.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Navigation scroll effect
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll with offset
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
